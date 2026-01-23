@@ -1,6 +1,6 @@
 ---
 title: Infancia
-pin: 90
+pin: 98
 published: 2026-01-23
 
 toc: false
