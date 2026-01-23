@@ -62,8 +62,12 @@ export async function getStaticPaths() {
     .filter(post => post.data.lang === lang || post.data.lang === '')
     .map((post) => {
       const slug = post.data.abbrlink || post.data.slug || post.id.replace(/\.[^/.]+$/, '')
+      const langParam = getLangRouteParam(lang)
+      const params = langParam
+        ? { lang: langParam, slug }
+        : { slug }
       return {
-        params: { lang: getLangRouteParam(lang), slug },
+        params,
         props: { post, supportedLangs: slugToLangs[slug] },
       }
     }),

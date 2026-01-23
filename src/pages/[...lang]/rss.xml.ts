@@ -4,9 +4,11 @@ import { getLangRouteParam } from '@/i18n/lang'
 import { generateRSS } from '@/utils/feed'
 
 export function getStaticPaths() {
-  return allLocales.map(lang => ({
-    params: { lang: getLangRouteParam(lang) },
-  }))
+  return allLocales.map((lang) => {
+    const langParam = getLangRouteParam(lang)
+    const params = langParam ? { lang: langParam } : {}
+    return { params }
+  })
 }
 
 export async function GET(context: APIContext) {

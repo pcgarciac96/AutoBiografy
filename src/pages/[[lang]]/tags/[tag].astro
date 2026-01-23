@@ -9,10 +9,16 @@ import { getAllTags, getPostsByTag, getTagSupportedLangs } from '@/utils/content
 export async function getStaticPaths() {
   const paths = await Promise.all(allLocales.map(async (lang) => {
     const langTags = await getAllTags(lang)
-    return langTags.map(tag => ({
-      params: { lang: getLangRouteParam(lang), tag },
-      props: { tag },
-    }))
+    return langTags.map((tag) => {
+      const langParam = getLangRouteParam(lang)
+      const params = langParam
+        ? { lang: langParam, tag }
+        : { tag }
+      return {
+        params,
+        props: { tag },
+      }
+    })
   }))
   return paths.flat()
 }

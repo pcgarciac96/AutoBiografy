@@ -15,9 +15,10 @@ export async function getStaticPaths({ paginate }: { paginate: any }) {
     const pinnedPosts = await getPinnedPosts(lang)
     const posts = [...pinnedPosts, ...regularPosts]
     const langParam = getLangRouteParam(lang)
+    const params = langParam ? { lang: langParam } : {}
 
     paths.push(...paginate(posts, {
-      params: { lang: langParam },
+      params,
       pageSize: 6,
     }))
   }
