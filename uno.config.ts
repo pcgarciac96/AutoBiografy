@@ -54,8 +54,8 @@ export default defineConfig({
   ],
   shortcuts: {
     'uno-desktop-column': 'fixed right-[max(5rem,calc(50vw-35rem))] w-14rem',
-    'uno-decorative-line': 'mb-4.5 h-0.25 w-10 bg-secondary/25 lg:(mb-6 w-11)',
-    'uno-round-border': 'border border-secondary/5 rounded border-solid',
+    'uno-decorative-line': 'mb-4.5 h-1 w-12 rounded-full bg-gradient-to-r from-[oklch(0.6_0.18_25)] via-[oklch(0.7_0.15_35)] to-[oklch(0.75_0.12_45)] lg:(mb-6 w-16)',
+    'uno-round-border': 'border border-secondary/8 rounded-2xl border-solid shadow-sm',
   },
   variants: [
     (matcher) => {
