@@ -29,28 +29,28 @@ export const themeConfig: ThemeConfig = {
     // default theme mode
     mode: 'light', // light | dark | auto
     light: {
-      // primary color
+      // primary color - Dark Coral for titles
       // used for title, hover, etc
       // oklch color picker: https://oklch.com/
-      primary: 'oklch(25% 0.005 298)',
-      // secondary color
+      primary: 'oklch(0.45 0.15 25)',
+      // secondary color - Soft Brown for text
       // used for post text
-      secondary: 'oklch(40% 0.005 298)',
-      // background color
-      background: 'oklch(96% 0.005 298)',
+      secondary: 'oklch(0.35 0.08 35)',
+      // background color - Soft Peach
+      background: 'oklch(0.97 0.03 50)',
       // highlight color
       // used for navbar, selected text, etc
-      highlight: 'oklch(0.93 0.195089 103.2532 / 0.5)', // rgba(255,235,0,0.5)
+      highlight: 'oklch(0.85 0.15 40 / 0.4)',
     },
     dark: {
-      // primary color
-      primary: 'oklch(92% 0.005 298)',
-      // secondary color
-      secondary: 'oklch(77% 0.005 298)',
-      // background color
-      background: 'oklch(22% 0.005 298)',
+      // primary color - Soft Coral
+      primary: 'oklch(0.75 0.12 25)',
+      // secondary color - Light Peach
+      secondary: 'oklch(0.8 0.06 35)',
+      // background color - Deep Brown
+      background: 'oklch(0.15 0.03 30)',
       // highlight color
-      highlight: 'oklch(0.93 0.195089 103.2532 / 0.2)', // rgba(255,235,0,0.2)
+      highlight: 'oklch(0.85 0.15 40 / 0.2)',
     },
   },
   // COLOR SETTINGS >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> END
