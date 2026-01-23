@@ -1,81 +1,81 @@
 # Retypeset
 
-![Cover Image](../images/v1/retypeset-zh-desktop.webp)
-![Cover Image](../images/v1/retypeset-zh-mobile.webp)
+![Cover Image](../images/v1/retypeset-en-desktop.webp)
+![Cover Image](../images/v1/retypeset-en-mobile.webp)
 
-Retypeset 是一款基于 [Astro](https://astro.build/) 框架的静态博客主题，中文名为重新编排。本主题以 [活版印字](https://astro-theme-typography.vercel.app/) 为设计灵感，通过建立全新的视觉规范，对所有页面进行重新编排，打造纸质书页般的阅读体验，再现版式之美。所见皆为细节，方寸尽显优雅。
+Retypeset es un tema de blog estático basado en el framework [Astro](https://astro.build/). Inspirado por [Typography](https://astro-theme-typography.vercel.app/), Retypeset establece un nuevo estándar visual y reimagina el diseño de todas las páginas, creando una experiencia de lectura similar a la de los libros impresos, reviviendo la belleza de la tipografía. Detalles en cada mirada, elegancia en cada espacio.
 
-## 预览
+## Demostración
 
-- [重新编排](https://retypeset.radishzz.cc/)
-- [重新編排](https://retypeset.radishzz.cc/zh-tw/)
-- [再組版](https://retypeset.radishzz.cc/ja/)
 - [Retypeset](https://retypeset.radishzz.cc/en/)
 - [Retipografía](https://retypeset.radishzz.cc/es/)
 - [Переверстка](https://retypeset.radishzz.cc/ru/)
+- [重新编排](https://retypeset.radishzz.cc/)
+- [重新編排](https://retypeset.radishzz.cc/zh-tw/)
+- [再組版](https://retypeset.radishzz.cc/ja/)
 
-## 特征
+## Características
 
-- 基于 Astro 与 UnoCSS 开发
-- 支持 SEO、Sitemap、OpenGraph、RSS、MDX、LaTeX、Mermaid 和 TOC
-- i18n 多语言
-- 亮色 / 暗色模式
-- 优雅的过渡动画
-- 丰富的主题配置
-- 中文排版优化
-- 响应式设计
-- 评论系统
+- Construido con Astro y UnoCSS
+- Soporte para SEO, Sitemap, OpenGraph, RSS, MDX, LaTeX, Mermaid y TOC
+- i18n soporte
+- Modo claro / oscuro
+- Transiciones de vista elegantes
+- Rica personalización de temas
+- Tipografía optimizada
+- Diseño responsivo
+- Sistema de comentarios
 
-## 性能
+## Rendimiento
 
 <br>
 <p align="center">
-  <a href="https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fretypeset.radishzz.cc%2F&form_factor=desktop">
+  <a href="https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fretypeset.radishzz.cc%2Fes%2F&form_factor=desktop">
     <img width="710" alt="Retypeset Lighthouse Score" src="../images/retypeset-lighthouse-score.svg">
   <a>
 </p>
 
-## 开始
+## Primeros pasos
 
-1. [Fork](https://github.com/radishzzz/astro-theme-retypeset/fork) 此仓库，或使用此模版创建新仓库。
-2. 在终端执行以下指令：
+1. [Fork](https://github.com/radishzzz/astro-theme-retypeset/fork) este repositorio, o utilice esta plantilla para crear un nuevo repositorio.
+2. Ejecute los siguientes comandos en su terminal:
 
    ```bash
-   # 克隆仓库
-   git clone <仓库地址>
+   # Clonar el repositorio
+   git clone <url-del-repositorio>
 
-   # 进入项目目录
-   cd <仓库名称>
+   # Navegar al directorio del proyecto
+   cd <nombre-del-repositorio>
 
-   # 全局安装 pnpm（如果未安装）
+   # Instalar pnpm globalmente (si aún no está instalado)
    npm install -g pnpm
 
-   # 安装依赖
+   # Instalar dependencias
    pnpm install
 
-   # 启动开发服务器
+   # Iniciar el servidor de desarrollo
    pnpm dev
    ```
 
-3. 参考 [主题上手指南](https://retypeset.radishzz.cc/posts/theme-guide/)，自定义你的博客并创建新文章。
-4. 参考 [Astro 部署指南](https://docs.astro.build/zh-cn/guides/deploy/)，将博客部署至 Netlify、Vercel 等平台。
+3. Consulte la [Guía del tema](https://retypeset.radishzz.cc/es/posts/theme-guide/) para personalizar su blog y crear nuevos artículos.
+4. Consulte las [Guías de implementación de Astro](https://docs.astro.build/es/guides/deploy/) para implementar su blog en Netlify, Vercel u otras plataformas.
 
 &emsp;[![Deploy to Netlify](../images/deploy-netlify.svg)](https://app.netlify.com/start) [![Deploy to Vercel](../images/deploy-vercel.svg)](https://vercel.com/new)
 
-## 更新
+## Actualizaciones
 
-Retypeset 会不定期发布 [新功能](https://github.com/radishzzz/astro-theme-retypeset/issues/18)，执行 `pnpm update-theme` 即可更新主题。如果遇到合并冲突，请参考 [此视频](https://youtu.be/lz5OuKzvadQ?si=sH_ALNgqxrYqNVQT) 手动解决。
+Retypeset lanza [nuevas características](https://github.com/radishzzz/astro-theme-retypeset/issues/18) de vez en cuando. Simplemente ejecute `pnpm update-theme` para actualizar el tema. Si encuentra conflictos de fusión, consulte [este video](https://youtu.be/lz5OuKzvadQ?si=sH_ALNgqxrYqNVQT) para resolverlos manualmente.
 
-## 鸣谢
+## Créditos
 
 - [Typography](https://github.com/moeyua/astro-theme-typography)
 - [Fuwari](https://github.com/saicaca/fuwari)
 - [Redefine](https://github.com/EvanNotFound/hexo-theme-redefine)
 - [AstroPaper](https://github.com/satnaing/astro-paper)
-- [赫蹏](https://github.com/sivan/heti)
-- [初夏明朝體](https://github.com/GuiWonder/EarlySummerSerif)
+- [heti](https://github.com/sivan/heti)
+- [EarlySummerSerif](https://github.com/GuiWonder/EarlySummerSerif)
 
-## Star History
+## Historial de estrellas
 
 <p align="center">
 <a href="https://star-history.com/#radishzzz/astro-theme-retypeset&Date">
