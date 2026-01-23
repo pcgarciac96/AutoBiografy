@@ -5,7 +5,9 @@ interface Translation {
   subtitle: string
   description: string
   posts: string
-
+  tags: string
+  about: string
+  toc: string
 }
 
 export const ui: Record<Language, Translation> = {
@@ -14,5 +16,8 @@ export const ui: Record<Language, Translation> = {
     subtitle: 'Una pasada por la vida de Pablo',
     description: 'Acá vas a poder encontrar un contexto de lo que fue mi vida, mis pensamientos y mis experiencias.',
     posts: 'Etapas',
+    tags: 'Etiquetas',
+    about: 'Sobre mí',
+    toc: 'Tabla de Contenidos',
   },
 }
