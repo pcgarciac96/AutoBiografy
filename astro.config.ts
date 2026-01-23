@@ -10,6 +10,7 @@ import rehypeSlug from 'rehype-slug'
 import remarkDirective from 'remark-directive'
 import remarkMath from 'remark-math'
 import UnoCSS from 'unocss/astro'
+
 import { base, defaultLocale, themeConfig } from './src/config'
 import { langMap } from './src/i18n/config'
 import { rehypeCodeCopyButton } from './src/plugins/rehype-code-copy-button.mjs'
@@ -22,19 +23,39 @@ import { remarkReadingTime } from './src/plugins/remark-reading-time.mjs'
 
 const { url: site } = themeConfig.site
 const { imageHostURL } = themeConfig.preload ?? {}
+
 const imageConfig = imageHostURL
-  ? { image: { domains: [imageHostURL], remotePatterns: [{ protocol: 'https' }] } }
+  ? {
+      image: {
+        domains: [imageHostURL],
+        remotePatterns: [{ protocol: 'https' }],
+      },
+    }
   : {}
 
 export default defineConfig({
   site,
   base,
   trailingSlash: 'always', // Not recommended to change
+
+  // ✅ SSR en Cloudflare Pages
+  output: 'server',
+  adapter: cloudflare(),
+
   prefetch: {
     prefetchAll: true,
     defaultStrategy: 'viewport', // hover, tap, viewport, load
   },
+
+  // ✅ Evita warning de sharp en runtime de Cloudflare (solo optimiza en build)
+  image: {
+    service: {
+      entrypoint: 'astro/assets/services/compile',
+    },
+  },
+
   ...imageConfig,
+
   i18n: {
     locales: Object.entries(langMap).map(([path, codes]) => ({
       path,
@@ -42,6 +63,7 @@ export default defineConfig({
     })),
     defaultLocale,
   },
+
   integrations: [
     UnoCSS({
       injectReset: true,
@@ -53,7 +75,6 @@ export default defineConfig({
       },
     }),
     sitemap(),
-    cloudflare(),
     Compress({
       CSS: true,
       HTML: true,
@@ -62,6 +83,7 @@ export default defineConfig({
       SVG: false,
     }),
   ],
+
   markdown: {
     remarkPlugins: [
       remarkDirective,
@@ -91,6 +113,7 @@ export default defineConfig({
       },
     },
   },
+
   vite: {
     plugins: [
       {
@@ -99,12 +122,12 @@ export default defineConfig({
           if (!id.split('?')[0].endsWith('src/styles/font.css')) {
             return null
           }
-
           return code.replace(/url\(\s*(['"]?)\/fonts\//g, `url($1${base}/fonts/`)
         },
       },
     ],
   },
+
   devToolbar: {
     enabled: false,
   },
