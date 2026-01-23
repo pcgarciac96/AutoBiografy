@@ -4,4 +4,5 @@ export default antfu({
   typescript: true,
   astro: true,
   unocss: true,
+  output: 'static',
 })
