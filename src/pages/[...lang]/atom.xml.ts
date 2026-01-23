@@ -4,12 +4,9 @@ import { getLangRouteParam } from '@/i18n/lang'
 import { generateAtom } from '@/utils/feed'
 
 export function getStaticPaths() {
-  return allLocales
-    .map(lang => getLangRouteParam(lang))
-    .filter((langParam): langParam is string => !!langParam) // ✅ quita '' / undefined
-    .map(langParam => ({
-      params: { lang: langParam },
-    }))
+  return allLocales.map(lang => ({
+    params: { lang: getLangRouteParam(lang) },
+  }))
 }
 
 export async function GET(context: APIContext) {

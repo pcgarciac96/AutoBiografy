@@ -45,7 +45,7 @@ export async function checkPostSlugDuplication(posts: CollectionEntry<'posts'>[]
 
   posts.forEach((post) => {
     const lang = post.data.lang
-    const slug = post.data.abbrlink || post.id
+    const slug = post.data.abbrlink || post.data.slug || post.id.replace(/\.[^/.]+$/, '')
 
     let slugSet = slugMap.get(lang)
     if (!slugSet) {
