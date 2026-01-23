@@ -1,26 +1,20 @@
 ---
 import PostList from '@/components/PostList.astro'
 import TagList from '@/components/TagList.astro'
-import { allLocales } from '@/config'
-import { getLangFromLocale, getLangRouteParam } from '@/i18n/lang'
+import { defaultLocale } from '@/config'
 import Layout from '@/layouts/Layout.astro'
 import { getAllTags, getPostsByTag, getTagSupportedLangs } from '@/utils/content'
 
+export const prerender = true
+
 export async function getStaticPaths() {
-  const paths = await Promise.all(allLocales.map(async (lang) => {
-    const langTags = await getAllTags(lang)
-    return langTags.map((tag) => {
-      const langParam = getLangRouteParam(lang)
-      const params = langParam
-        ? { lang: langParam, tag }
-        : { tag }
-      return {
-        params,
-        props: { tag },
-      }
-    })
-  }))
-  return paths.flat()
+  const langTags = await getAllTags(defaultLocale)
+  return langTags.map((tag) => {
+    return {
+      params: { tag },
+      props: { tag },
+    }
+  })
 }
 
 interface Props {
@@ -28,7 +22,7 @@ interface Props {
 }
 
 const { tag } = Astro.props
-const currentLang = getLangFromLocale(Astro.currentLocale)
+const currentLang = defaultLocale
 const posts = await getPostsByTag(tag, currentLang)
 const allTags = await getAllTags(currentLang)
 const supportedLangs = await getTagSupportedLangs(tag)

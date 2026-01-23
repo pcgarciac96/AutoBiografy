@@ -1,11 +1,13 @@
 ---
 import { getCollection, render } from 'astro:content'
-import { allLocales } from '@/config'
+import { allLocales, defaultLocale } from '@/config'
 import { getLangFromLocale, getLangRouteParam } from '@/i18n/lang'
 import Layout from '@/layouts/Layout.astro'
 
+export const prerender = true
+
 export async function getStaticPaths() {
-  return allLocales.map((lang) => {
+  return allLocales.filter(lang => lang !== defaultLocale).map((lang) => {
     const langParam = getLangRouteParam(lang)
     const params = langParam ? { lang: langParam } : {}
     return { params }

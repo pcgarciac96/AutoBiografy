@@ -1,7 +1,7 @@
 ---
 import Pagination from '@/components/Pagination.astro'
 import PostList from '@/components/PostList.astro'
-import { allLocales } from '@/config'
+import { allLocales, defaultLocale } from '@/config'
 import { getLangRouteParam } from '@/i18n/lang'
 import Layout from '@/layouts/Layout.astro'
 import { getPinnedPosts, getRegularPosts } from '@/utils/content'
@@ -10,7 +10,7 @@ export const prerender = true
 
 export async function getStaticPaths({ paginate }: { paginate: any }) {
   const paths = []
-  for (const lang of allLocales) {
+  for (const lang of allLocales.filter(l => l !== defaultLocale)) {
     const regularPosts = await getRegularPosts(lang)
     const pinnedPosts = await getPinnedPosts(lang)
     const posts = [...pinnedPosts, ...regularPosts]

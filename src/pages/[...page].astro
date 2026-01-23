@@ -1,0 +1,40 @@
+---
+import type { Page } from 'astro'
+import type { Post } from '@/types'
+import Pagination from '@/components/Pagination.astro'
+import PostList from '@/components/PostList.astro'
+import { defaultLocale } from '@/config'
+
+import Layout from '@/layouts/Layout.astro'
+import { getPinnedPosts, getRegularPosts } from '@/utils/content'
+
+export const prerender = true
+
+export async function getStaticPaths({ paginate }: { paginate: any }) {
+  const regularPosts = await getRegularPosts(defaultLocale)
+  const pinnedPosts = await getPinnedPosts(defaultLocale)
+  const posts = [...pinnedPosts, ...regularPosts]
+
+  return paginate(posts, {
+    pageSize: 6,
+  })
+}
+
+interface Props {
+  page: Page<Post>
+}
+
+const { page } = Astro.props
+const currentLang = defaultLocale
+---
+
+<Layout>
+  <!-- Paginated Posts -->
+  <section class="mb-7.5">
+    <div class="uno-decorative-line" />
+    <PostList posts={page.data} lang={currentLang} />
+  </section>
+
+  <!-- Pagination Controls -->
+  <Pagination page={page} />
+</Layout>

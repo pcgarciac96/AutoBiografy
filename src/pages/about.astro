@@ -1,18 +1,9 @@
 ---
 import { getCollection, render } from 'astro:content'
-import { allLocales } from '@/config'
-import { getLangFromLocale, getLangRouteParam } from '@/i18n/lang'
+import { defaultLocale } from '@/config'
 import Layout from '@/layouts/Layout.astro'
 
-export async function getStaticPaths() {
-  return allLocales.map((lang) => {
-    const langParam = getLangRouteParam(lang)
-    const params = langParam ? { lang: langParam } : {}
-    return { params }
-  })
-}
-
-const currentLang = getLangFromLocale(Astro.currentLocale)
+const currentLang = defaultLocale
 // Get about page content with different language
 const allAboutEntries = await getCollection('about')
 const aboutEntry = allAboutEntries.find(entry => entry.data.lang === currentLang)

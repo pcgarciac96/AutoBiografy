@@ -7,8 +7,7 @@ import PostDate from '@/components/PostDate.astro'
 import TagList from '@/components/TagList.astro'
 import BackButton from '@/components/Widgets/BackButton.astro'
 import TOC from '@/components/Widgets/TOC.astro'
-import { allLocales } from '@/config'
-import { getLangFromLocale, getLangRouteParam } from '@/i18n/lang'
+import { allLocales, defaultLocale } from '@/config'
 import Layout from '@/layouts/Layout.astro'
 import { checkPostSlugDuplication } from '@/utils/content'
 import { getPostDescription } from '@/utils/description'
@@ -48,30 +47,23 @@ export async function getStaticPaths() {
   }
 
   // Convert the map to a sorted record for the component props
-  // Ensure languages are always sorted by the order defined in config
   const slugToLangs: Record<string, Language[]> = {}
   for (const [slug, langs] of slugToLangsMap) {
     slugToLangs[slug] = [...langs].sort((a, b) => allLocales.indexOf(a) - allLocales.indexOf(b))
   }
   // >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 
-  return allLocales.flatMap(lang => posts
-    // Show drafts in dev mode only
+  return posts
     .filter(post => import.meta.env.DEV || !post.data.draft)
-    // Match current language or universal posts
-    .filter(post => post.data.lang === lang || post.data.lang === '')
+    .filter(post => post.data.lang === defaultLocale || post.data.lang === '')
     .map((post) => {
       const slug = post.data.abbrlink || post.data.slug || post.id.replace(/\.[^/.]+$/, '')
-      const langParam = getLangRouteParam(lang)
-      const params = langParam
-        ? { lang: langParam, slug }
-        : { slug }
+
       return {
-        params,
+        params: { slug },
         props: { post, supportedLangs: slugToLangs[slug] },
       }
-    }),
-  )
+    })
 }
 
 interface Props {
@@ -80,7 +72,8 @@ interface Props {
 }
 
 const { post, supportedLangs } = Astro.props
-const currentLang = getLangFromLocale(Astro.currentLocale)
+// Ensure currentLang is always defaultLocale for this file
+const currentLang = defaultLocale
 const slug = post.data.abbrlink || post.data.slug || post.id.replace(/\.[^/.]+$/, '')
 const description = getPostDescription(post, 'meta')
 const { Content, headings, remarkPluginFrontmatter } = await render(post)
