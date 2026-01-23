@@ -1,3 +1,4 @@
+import cloudflare from '@astrojs/cloudflare'
 import mdx from '@astrojs/mdx'
 import partytown from '@astrojs/partytown'
 import sitemap from '@astrojs/sitemap'
@@ -52,6 +53,7 @@ export default defineConfig({
       },
     }),
     sitemap(),
+    cloudflare(),
     Compress({
       CSS: true,
       HTML: true,

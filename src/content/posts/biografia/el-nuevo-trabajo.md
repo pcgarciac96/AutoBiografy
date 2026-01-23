@@ -5,6 +5,7 @@ published: 2026-01-23
 lang: es
 abbrlink: el-nuevo-trabajo-su-nuevo-presente
 description: Este es el contenido de prueba para el artículo 12.
+slug: "biografia/el-nuevo-trabajo"
 ---
 Aquí se relata el crecimiento profesional de Pablo en el mundo del desarrollo de software, junto con la consolidación de una relación sentimental clave en su vida. Entre aprendizajes, pérdidas profundas y tropiezos laborales, esta etapa culmina con su llegada a un trabajo donde finalmente se siente valorado y en su lugar.
 

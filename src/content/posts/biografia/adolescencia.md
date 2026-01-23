@@ -5,6 +5,8 @@ published: 2026-01-23
 toc: false
 lang: es
 abbrlink: katex-mathematical-demo
+description: ""
+slug: "biografia/adolescencia"
 ---
 
 Aquí se narran los años de secundaria de Pablo en el INEM, marcados por la amistad, el deporte y un destacado rendimiento académico. También se explora su relación con su hermano y las vivencias familiares en Paicol, donde las visitas al pueblo y las aventuras en el campo dejaron recuerdos imborrables.

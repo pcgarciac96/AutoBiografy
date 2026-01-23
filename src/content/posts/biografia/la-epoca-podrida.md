@@ -3,8 +3,9 @@ title: La epoca podrida
 pin: 96
 published: 2026-01-23
 toc: false
-# lang: ''
+lang: es
 description: Aquí se relata la etapa más rebelde de Pablo, marcada por los cambios de actitud, las primeras libertades y el descenso en su rendimiento académico. Las malas decisiones lo llevaron a perder dos veces décimo grado y a enfrentar duras lecciones de responsabilidad a través del trabajo y la disciplina familiar.
+slug: "biografia/la-epoca-podrida"
 ---
 Aquí se relata la etapa más rebelde de Pablo, marcada por los cambios de actitud, las primeras libertades y el descenso en su rendimiento académico. Las malas decisiones lo llevaron a perder dos veces décimo grado y a enfrentar duras lecciones de responsabilidad a través del trabajo y la disciplina familiar.
 
